@@ -1,0 +1,45 @@
+direction: right
+
+App: {
+  shape: class
+  tooltip: "Componente principal da aplicação web de escrita terapêutica."
+  startSession()
+  endSession()
+}
+
+Timer: {
+  shape: class
+  tooltip: "Responsável por gerenciar o cronômetro de 15 minutos da sessão."
+  timeLeft: int
+  start()
+  stop()
+  reset()
+}
+
+ActivityMonitor: {
+  shape: class
+  tooltip: "Monitora a digitação do usuário e alerta em caso de inatividade maior que 5 segundos."
+  lastTypedAt: timestamp
+  checkInactivity()
+  resetTimer()
+}
+
+AudioAlert: {
+  shape: class
+  tooltip: "Gerencia a reprodução do som chato de alerta."
+  play()
+  stop()
+}
+
+WritingArea: {
+  shape: class
+  tooltip: "Componente de interface onde o usuário realiza a digitação dos seus sentimentos."
+  content: string
+  onChange()
+}
+
+App -> Timer: "controla"
+App -> ActivityMonitor: "inicializa"
+App -> WritingArea: "renderiza"
+ActivityMonitor -> AudioAlert: "aciona"
+WritingArea -> ActivityMonitor: "notifica atividade"
