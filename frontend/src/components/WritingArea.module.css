@@ -1,0 +1,27 @@
+.container {
+  flex: 1;
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--spacing-xxl) var(--spacing-xl);
+}
+
+.textarea {
+  flex: 1;
+  width: 100%;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 1.25rem;
+  line-height: 1.8;
+  resize: none;
+  border: none;
+  outline: none;
+  transition: var(--transition-normal);
+}
+
+.textarea::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 0.5;
+  font-weight: 300;
+}
